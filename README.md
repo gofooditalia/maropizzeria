@@ -29,4 +29,4 @@ Benvenuti su MaRò Pizzeria. Sito ufficiale del locale in via Romagna 6/8, Paler
 
 ## 👨‍💻 Developed by
 
-Sviluppato da [GO!Food Italia](https://gofoodmenu.it).
+Sito realizzato da [GO!Food Italia](https://gofood.it).
