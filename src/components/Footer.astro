@@ -3,17 +3,17 @@ import { site } from "../data/site";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-brown-dark text-white/70 py-10 px-6">
-  <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
-    <div class="text-center sm:text-left">
-      <p class="text-white font-display text-lg">{site.name}</p>
-      <p>{site.address.street}, {site.address.zip} {site.address.city}</p>
-      <p class="mt-1">© {year} {site.name}. Tutti i diritti riservati.</p>
-      <p class="mt-1 text-white/50 text-xs">{site.legal.companyName} - P.IVA e C.F. {site.legal.taxCode}</p>
-    </div>
-    <a href="https://gofood.it" target="_blank" rel="noopener" title="GO!Food Italia – software e siti web a Palermo" class="flex items-center gap-1.5 text-xs text-white/50 hover:text-white transition-colors">
+<footer class="bg-brown-dark text-white/70 pt-10 pb-4 px-6">
+  <div class="max-w-[1200px] mx-auto text-sm text-center sm:text-left">
+    <p class="text-white font-display text-lg">{site.name}</p>
+    <p>{site.address.street}, {site.address.zip} {site.address.city}</p>
+    <p class="mt-1">© {year} {site.name}. Tutti i diritti riservati.</p>
+    <p class="mt-1 text-white/50 text-xs">{site.legal.companyName} - P.IVA e C.F. {site.legal.taxCode}</p>
+  </div>
+  <div class="max-w-[1200px] mx-auto mt-8 pt-3 border-t border-white/10 flex justify-center">
+    <a href="https://gofood.it" target="_blank" rel="noopener" title="GO!Food Italia – software e siti web a Palermo" class="flex items-center gap-1 text-[10px] text-white/35 hover:text-white/80 transition-colors">
       <span class="whitespace-nowrap">Sito realizzato da</span>
-      <img src="/gofood-italia.svg" alt="GO!Food Italia" width="42" height="32" class="h-8 w-auto shrink-0" />
+      <img src="/gofood-italia.svg" alt="GO!Food Italia" width="26" height="20" class="h-5 w-auto shrink-0 opacity-80" />
     </a>
   </div>
 </footer>
