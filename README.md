@@ -16,6 +16,7 @@ Benvenuti su MaRò Pizzeria. Sito ufficiale del locale in via Romagna 6/8, Paler
 - `src/layouts/`: layout principale.
 - `src/components/`: sezioni della home (Navbar, Hero, About, Specials, Gallery, Contact, Footer). La Gallery si attiva con `hasGallery: true`.
 - `src/pages/`: pagine del sito.
+- `public/frames/hero/` + `public/video/`: animazione dell'hero (scroll-scrub su desktop, video su mobile). Per sostituirla con un nuovo video: `scripts/extract-hero-frames.sh nuovo-video.mp4`, poi aggiornare `FRAME_COUNT` in `src/components/Hero.astro` col numero stampato. Tenere l'originale del video fuori dal repo: lo script sovrascrive `maro_video_bg.mp4` con una versione compressa.
 - `public/images/`: logo (logo.png, logo.webp, logo-sm.webp) e foto (about.jpg, gallery/1..6.jpg).
 
 ## 🧞 Comandi principali
