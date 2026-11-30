@@ -1,6 +1,7 @@
 ---
 import { MapPin, Phone, Clock, Instagram, Facebook, Navigation } from "lucide-astro";
 import { site } from "../data/site";
+import "leaflet/dist/leaflet.css";
 
 const { lat, lng } = site.address;
 // Indicazioni stradali: Google Maps si apre solo se l'utente clicca (nessun caricamento automatico).
@@ -98,7 +99,6 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
 <script>
   async function initMap(el: HTMLElement) {
     const L = (await import("leaflet")).default;
-    await import("leaflet/dist/leaflet.css");
 
     const lat = Number(el.dataset.lat);
     const lng = Number(el.dataset.lng);
