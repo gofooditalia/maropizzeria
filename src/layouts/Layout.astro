@@ -29,14 +29,12 @@ const jsonLd = {
     addressCountry: "IT",
   },
   geo: { "@type": "GeoCoordinates", latitude: site.address.lat, longitude: site.address.lng },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "19:00",
-      closes: "23:30",
-    },
-  ], // TODO: fasce orarie precise (solo cena, tutti i giorni)
+  openingHoursSpecification: site.hours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.dayOfWeek,
+    opens: h.opens,
+    closes: h.closes,
+  })),
   legalName: site.legal.companyName,
   vatID: site.legal.vatNumber,
   taxID: site.legal.taxCode,

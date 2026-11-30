@@ -1,11 +1,23 @@
 ---
 import { site } from "../data/site";
 
-// Fasce orarie in linea con l'apertura reale del locale (solo cena, site.hours).
+// Slot ogni 30 minuti ricavati da site.hours, fino a lastBookingBeforeCloseMin prima della chiusura.
+const toMin = (t: string) => {
+  const [h, m] = t.split(":").map(Number);
+  return h * 60 + m;
+};
+const toTime = (min: number) =>
+  `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const times = [
-  "19:00", "19:30", "20:00", "20:30", "21:00", "21:30",
-  "22:00", "22:30", "23:00", "23:30",
-];
+  ...new Set(
+    site.hours.flatMap((h) => {
+      const slots: string[] = [];
+      const last = toMin(h.closes) - site.lastBookingBeforeCloseMin;
+      for (let t = toMin(h.opens); t <= last; t += 30) slots.push(toTime(t));
+      return slots;
+    }),
+  ),
+].sort();
 ---
 
 <section id="prenota" class="py-20 lg:py-28 px-6 bg-white">

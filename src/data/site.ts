@@ -26,9 +26,21 @@ export const site = {
   phone: "",            // TODO: numero del nuovo gestore
   whatsapp: "393791239870", // Numero prenotazioni WhatsApp
   email: "",            // TODO
+  /**
+   * Orari di apertura: unica fonte per la sezione "Dove siamo", i dati strutturati
+   * per Google (JSON-LD) e gli slot del modulo di prenotazione.
+   * dayOfWeek in inglese come richiesto da schema.org.
+   */
   hours: [
-    { days: "Tutti i giorni", time: "Cena" },
-  ], // TODO: fasce orarie precise quando disponibili
+    {
+      days: "Tutti i giorni",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "19:00",
+      closes: "23:30",
+    },
+  ],
+  /** Ultima prenotazione: questi minuti prima della chiusura. */
+  lastBookingBeforeCloseMin: 30,
   social: {
     instagram: "", // TODO: pagina non ancora creata
     facebook: "",  // TODO: pagina non ancora creata

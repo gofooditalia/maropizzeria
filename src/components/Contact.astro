@@ -30,7 +30,7 @@ const mapSrc = `https://www.google.com/maps?q=${lat},${lng}&z=17&hl=it&output=em
           <div>
             <p class="text-sm text-primary font-semibold mb-1">{site.openingNotice}</p>
             {site.hours.map((h) => (
-              <div class="flex gap-4"><span class="w-44 font-semibold">{h.days}</span><span>{h.time}</span></div>
+              <div class="flex gap-4"><span class="w-44 font-semibold">{h.days}</span><span>{h.opens} – {h.closes}</span></div>
             ))}
           </div>
         </li>
