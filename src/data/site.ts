@@ -9,6 +9,12 @@ export const site = {
   description:
     "MaRò Pizzeria - Pizza e pollo allo spiedo in via Romagna 6/8 a Palermo, nella storica location della pizzeria Il Maniero. Aperti tutti i giorni, solo a cena. Apertura prevista a dicembre 2026.",
   openingNotice: "Apertura prevista a dicembre 2026",
+  /**
+   * Data di apertura ufficiale, formato "AAAA-MM-GG" (es. "2026-12-20").
+   * Vuota: al posto del modulo di prenotazione compare un avviso.
+   * Impostata: il modulo si attiva e accetta solo date da questo giorno in poi.
+   */
+  openingDate: "",
   address: {
     street: "Via Romagna, 6/8",
     city: "Palermo",

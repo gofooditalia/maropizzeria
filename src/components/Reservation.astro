@@ -1,5 +1,8 @@
 ---
+import { MessageCircle } from "lucide-astro";
 import { site } from "../data/site";
+
+const bookingOpen = Boolean(site.openingDate);
 
 // Slot ogni 30 minuti ricavati da site.hours, fino a lastBookingBeforeCloseMin prima della chiusura.
 const toMin = (t: string) => {
@@ -25,9 +28,31 @@ const times = [
     <div class="text-center">
       <p class="text-primary uppercase tracking-[0.3em] text-xs font-semibold mb-3">Prenota</p>
       <h2 class="text-4xl lg:text-5xl font-bold text-brown">Prenota un tavolo</h2>
-      <p class="mt-4 text-neutral-text/75 text-lg">Compila il modulo: apriremo WhatsApp con il messaggio già pronto da inviarci.</p>
+      {bookingOpen && (
+        <p class="mt-4 text-neutral-text/75 text-lg">Compila il modulo: apriremo WhatsApp con il messaggio già pronto da inviarci.</p>
+      )}
     </div>
 
+    {!bookingOpen && (
+      <div class="mt-12 rounded-2xl border border-brown/10 bg-cream p-8 text-center">
+        <p class="text-primary text-sm font-bold uppercase tracking-[0.2em]">{site.openingNotice}</p>
+        <p class="mt-4 text-brown text-lg leading-relaxed">
+          Le prenotazioni apriranno qui insieme al locale. Nel frattempo, per informazioni, scrivici su WhatsApp.
+        </p>
+        {site.whatsapp && (
+          <a
+            href={`https://wa.me/${site.whatsapp}`}
+            target="_blank"
+            rel="noopener"
+            class="mt-8 inline-flex items-center gap-2 rounded-lg h-12 px-8 bg-basil text-white font-bold hover:opacity-90 transition-opacity"
+          >
+            <MessageCircle class="size-5" /> Scrivici su WhatsApp
+          </a>
+        )}
+      </div>
+    )}
+
+    {bookingOpen && (
     <form id="reservation-form" class="mt-12 rounded-2xl border border-brown/10 bg-cream p-8 space-y-4">
       <div>
         <label for="res-name" class="block text-sm font-semibold text-brown mb-2">Nome e cognome</label>
@@ -61,6 +86,7 @@ const times = [
             id="res-date"
             name="date"
             required
+            min={site.openingDate}
             class="w-full h-12 px-4 rounded-lg border border-brown/15 focus:outline-none focus:ring-2 focus:ring-primary bg-white text-brown"
           />
         </div>
@@ -110,11 +136,31 @@ const times = [
         Invia su WhatsApp
       </button>
     </form>
+    )}
   </div>
 </section>
 
-<script define:vars={{ whatsapp: site.whatsapp, venueName: site.name }}>
+<script define:vars={{ whatsapp: site.whatsapp, venueName: site.name, openingDate: site.openingDate }}>
   const form = document.getElementById("reservation-form");
+  const dateInput = document.getElementById("res-date");
+
+  // Data minima: la più recente tra oggi (ora locale) e il giorno di apertura.
+  if (dateInput) {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    dateInput.min = openingDate && openingDate > today ? openingDate : today;
+  }
+
+  /** "2026-12-20" → "sabato 20 dicembre 2026" */
+  const formatDate = (iso) => {
+    const [y, m, day] = String(iso).split("-").map(Number);
+    return new Date(y, m - 1, day).toLocaleDateString("it-IT", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -123,7 +169,7 @@ const times = [
     const message = `Prenotazione tavolo - ${venueName}
 -------------------------
 Nome: ${data.get("name")}
-Data: ${data.get("date")}
+Data: ${formatDate(data.get("date"))}
 Ora: ${data.get("time")}
 Persone: ${data.get("guests")}
 Telefono: ${data.get("phone")}
