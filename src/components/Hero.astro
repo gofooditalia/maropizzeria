@@ -36,6 +36,8 @@ const framePath = (n: number) => `/frames/hero/frame-${String(n).padStart(4, "0"
     />
 
     <div class="absolute inset-0 bg-gradient-to-t from-brown-dark/90 via-brown-dark/10 to-brown-dark/40"></div>
+    <!-- Velo che scurisce l'animazione mentre compare il testo, per renderlo leggibile sopra il logo. -->
+    <div class="hero-scrub__dim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <div class="hero-scrub__content relative z-10 text-center px-6 max-w-2xl mx-auto pb-16 sm:pb-0">
       <h1 class="sr-only">{site.name} - Palermo</h1>
@@ -138,6 +140,25 @@ const framePath = (n: number) => `/frames/hero/frame-${String(n).padStart(4, "0"
     display: none;
   }
 
+  .hero-scrub__dim {
+    opacity: 0;
+    /* Scuro solo dietro il testo, trasparente verso i bordi: il logo resta vivo intorno. */
+    background: radial-gradient(
+      ellipse 42% 32% at 50% 50%,
+      rgb(29 10 1 / 0.88) 0%,
+      rgb(29 10 1 / 0.7) 45%,
+      rgb(29 10 1 / 0) 100%
+    );
+  }
+
+  /* Contenuto sempre visibile (video, immagine ferma): velo fisso da tablet in su.
+     Su mobile il testo sta sotto il logo e non serve. */
+  @media (min-width: 640px) {
+    .hero-scrub.is-content-visible .hero-scrub__dim {
+      opacity: 1;
+    }
+  }
+
   .hero-scrub__hint {
     display: none;
   }
@@ -189,6 +210,8 @@ const framePath = (n: number) => `/frames/hero/frame-${String(n).padStart(4, "0"
     section.classList.remove("is-scrub-active", "is-canvas-ready");
     section.classList.add("is-content-visible");
     const content = section.querySelector<HTMLElement>(".hero-scrub__content");
+    const dim = section.querySelector<HTMLElement>(".hero-scrub__dim");
+    if (dim) dim.style.opacity = "";
     if (content) {
       content.style.opacity = "";
       content.style.transform = "";
@@ -216,6 +239,7 @@ const framePath = (n: number) => `/frames/hero/frame-${String(n).padStart(4, "0"
     const canvas = section.querySelector<HTMLCanvasElement>(".hero-scrub__canvas");
     const content = section.querySelector<HTMLElement>(".hero-scrub__content");
     const hint = section.querySelector<HTMLElement>(".hero-scrub__hint");
+    const dim = section.querySelector<HTMLElement>(".hero-scrub__dim");
     const ctx = canvas?.getContext("2d");
     if (!canvas || !content || !ctx) {
       fallbackToVideo(section, () => {});
@@ -275,6 +299,7 @@ const framePath = (n: number) => `/frames/hero/frame-${String(n).padStart(4, "0"
       content!.style.opacity = String(reveal);
       content!.style.transform = `translateY(${(1 - reveal) * 24}px)`;
       content!.classList.toggle("is-visible", reveal > 0.5);
+      if (dim) dim.style.opacity = String(reveal);
 
       // L'invito a scorrere sparisce appena si inizia a scrollare.
       if (hint) hint.style.opacity = String(Math.max(0, 1 - progress / 0.08));
