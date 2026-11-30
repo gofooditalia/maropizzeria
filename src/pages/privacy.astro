@@ -1,0 +1,158 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+
+// Data dell'ultima revisione di questa informativa: aggiornarla a ogni modifica.
+const lastUpdated = "30 novembre 2026";
+
+const owner = site.legal.companyName;
+const address = `${site.address.street}, ${site.address.zip} ${site.address.city}`;
+const waUrl = site.whatsapp ? `https://wa.me/${site.whatsapp}` : "";
+const waDisplay = site.whatsapp ? `+${site.whatsapp.slice(0, 2)} ${site.whatsapp.slice(2)}` : "";
+---
+
+<Layout
+  title={`Privacy e cookie - ${site.name}`}
+  description={`Informativa sul trattamento dei dati personali e sui cookie del sito di ${site.name}.`}
+>
+  <Navbar />
+  <main>
+    <!-- Fascia scura: la navbar trasparente ha i link bianchi in cima alla pagina. -->
+    <header class="bg-brown-dark text-white pt-32 pb-14 px-6">
+      <div class="max-w-3xl mx-auto">
+        <p class="text-accent uppercase tracking-[0.3em] text-xs font-semibold mb-3">Informativa</p>
+        <h1 class="text-4xl lg:text-5xl font-bold">Privacy e cookie</h1>
+        <p class="mt-4 text-white/70">Ultimo aggiornamento: {lastUpdated}</p>
+      </div>
+    </header>
+
+    <article class="privacy px-6 py-14 lg:py-20 bg-cream text-neutral-text">
+      <div class="max-w-3xl mx-auto">
+        <p>
+          Questa informativa spiega come vengono trattati i dati personali di chi visita il sito <strong>maropizzeria.it</strong>, ai sensi dell'art. 13 del Regolamento (UE) 2016/679 ("GDPR").
+          In breve: il sito <strong>non usa cookie</strong>, non ha strumenti di statistica o pubblicità
+          e non raccoglie dati tramite propri moduli; i pochi dati coinvolti sono descritti qui sotto.
+        </p>
+
+        <h2>1. Titolare del trattamento</h2>
+        <p>
+          {owner}, {address}, P.IVA e C.F. {site.legal.taxCode}.<br />
+          {site.email ? (
+            <>Email: <a href={`mailto:${site.email}`}>{site.email}</a></>
+          ) : waUrl ? (
+            <>Contatti: WhatsApp <a href={waUrl} target="_blank" rel="noopener">{waDisplay}</a> oppure per posta all'indirizzo sopra.</>
+          ) : (
+            <>Contatti: per posta all'indirizzo sopra.</>
+          )}
+        </p>
+
+        <h2>2. Dati di navigazione</h2>
+        <p>
+          Come avviene per qualsiasi sito, i server che lo ospitano registrano automaticamente alcuni dati
+          tecnici delle richieste (indirizzo IP, data e ora, pagina richiesta, tipo di browser). Questi dati
+          servono solo a erogare il sito e a garantirne la sicurezza (base giuridica: legittimo interesse,
+          art. 6.1.f GDPR), non vengono usati per profilare i visitatori e sono conservati per il tempo
+          tecnico previsto dal fornitore di hosting.
+        </p>
+        <p>
+          Il sito è ospitato da <strong>Vercel Inc.</strong> (Stati Uniti), che agisce come responsabile del
+          trattamento. Il trasferimento verso gli Stati Uniti avviene sulla base della certificazione di
+          Vercel all'EU-U.S. Data Privacy Framework (decisione di adeguatezza della Commissione europea del
+          10 luglio 2023). Informativa del fornitore: <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a>.
+        </p>
+        <p>
+          Caratteri tipografici, immagini e video sono serviti direttamente dal sito: non vengono caricati
+          da servizi esterni come Google Fonts.
+        </p>
+
+        <h2>3. Mappa</h2>
+        <p>
+          La mappa nella sezione "Dove siamo" usa i dati e le immagini di <strong>OpenStreetMap</strong>, caricati solo quando si raggiunge quella sezione. Per mostrarle,
+          il browser richiede le immagini della mappa ai server della OpenStreetMap Foundation (Regno Unito),
+          distribuiti tramite la rete di Fastly Inc.; questi ricevono l'indirizzo IP del visitatore, come
+          per qualsiasi risorsa web. OpenStreetMap non installa cookie e non effettua tracciamento.
+          Informativa: <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a>.
+        </p>
+        <p>
+          Il pulsante "Indicazioni stradali" apre Google Maps in una nuova scheda solo se viene cliccato:
+          da quel momento si applica l'informativa di Google.
+        </p>
+
+        <h2>4. Prenotazioni e contatti via WhatsApp</h2>
+        <p>
+          Il modulo di prenotazione <strong>non invia dati al sito</strong>: nome, telefono, data, ora,
+          numero di persone ed eventuali note vengono solo composti in un messaggio, che si apre in WhatsApp
+          sul dispositivo del visitatore. La prenotazione avviene solo se il visitatore decide di inviare quel
+          messaggio. Lo stesso vale per i pulsanti "Scrivici su WhatsApp".
+        </p>
+        <p>
+          I dati ricevuti via WhatsApp sono usati esclusivamente per gestire la prenotazione o rispondere
+          alla richiesta (base giuridica: esecuzione di misure precontrattuali richieste dall'interessato,
+          art. 6.1.b GDPR) e conservati per il tempo necessario a questo scopo. Le eventuali note su allergie
+          o intolleranze servono solo a preparare il servizio e vengono fornite volontariamente.
+        </p>
+        <p>
+          WhatsApp è un servizio di WhatsApp Ireland Ltd. (gruppo Meta), che tratta i dati dei messaggi in
+          base alla propria informativa: <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">whatsapp.com/legal/privacy-policy-eea</a>.
+        </p>
+
+        <h2>5. Cookie</h2>
+        <p>
+          Questo sito <strong>non utilizza cookie</strong>, né tecnici né di profilazione, e non usa altri
+          strumenti di tracciamento (pixel, statistiche, archiviazione locale). Per questo non è presente un
+          banner per il consenso.
+        </p>
+
+        <h2>6. Comunicazione dei dati</h2>
+        <p>
+          I dati non vengono venduti né ceduti a terzi per finalità di marketing. Possono accedervi solo i
+          fornitori indicati sopra, nei limiti dei servizi che svolgono, e le autorità nei casi previsti dalla
+          legge.
+        </p>
+
+        <h2>7. I tuoi diritti</h2>
+        <p>
+          In ogni momento puoi chiedere al titolare l'accesso ai tuoi dati, la rettifica, la cancellazione, la
+          limitazione del trattamento, la portabilità o opporti al trattamento (artt. 15–22 GDPR), usando i
+          contatti indicati al punto 1. Hai inoltre il diritto di proporre reclamo al Garante per la protezione
+          dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).
+        </p>
+
+        <h2>8. Modifiche</h2>
+        <p>
+          Questa informativa può essere aggiornata, ad esempio se cambiano i servizi usati dal sito. La data
+          dell'ultima modifica è indicata in cima alla pagina.
+        </p>
+
+        <p class="mt-12">
+          <a href="/" class="font-semibold">← Torna alla home</a>
+        </p>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .privacy :global(h2) {
+    font-family: var(--font-display);
+    color: var(--color-brown);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .privacy :global(p) {
+    line-height: 1.75;
+    margin-top: 1rem;
+  }
+  .privacy :global(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .privacy :global(a:hover) {
+    color: var(--color-primary-dark);
+  }
+</style>
